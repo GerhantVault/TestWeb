@@ -22,16 +22,34 @@ table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;border-bottom:1p
 <main>
 <header>
 <h1>Torre Arcana · radio 25</h1>
-<p>Plataforma circular de <b>51 × 51 bloques</b> (radio 25), torre de 8 caras, <b>95 de altura</b>. Norte arriba, entrada al sur, escalera de caracol en el centro.</p>
+<p>Plataforma circular de <b>51 × 51 bloques</b> (radio 25), torre de 8 caras, <b>112 de altura</b>. Norte arriba, entrada al sur, escalera de caracol en el centro.</p>
 </header>
 
 <section>
+<style>#v3{width:100%;height:min(80vh,760px);border-radius:10px;overflow:hidden;background:linear-gradient(#07041c,#2a1260 60%,#5b2a86);touch-action:none;cursor:grab;position:relative}#v3 canvas{display:block;max-width:none;image-rendering:auto}#iso{width:100%;max-width:520px;margin:auto}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}</style>
+<h2>Tu torre en 3D</h2>
+<div class="bar"><button id="spin" aria-pressed="true">Giro automático</button><button id="zin">Acercar</button><button id="zout">Alejar</button><button data-view="0">Vista sur</button><button data-view="1.5708">Vista este</button><button data-view="3.1416">Vista norte</button><button id="dragon">Ver al dragón</button><label><input type="checkbox" id="upto"> Mostrar solo hasta la capa del plano</label></div>
+<div id="v3"></div>
+<p style="color:var(--mut)">Arrastra para girar. La rueda o los botones acercan y alejan.</p>
+</section>
+
+<section>
+<h2>Lo mágico de la torre</h2>
+<ul>
+<li><b>Dragón guardián</b> de concreto negro y magenta, con alas de vidrio, enroscado desde Y 14 hasta la cúpula.</li>
+<li><b>4 torretas flotantes</b> sobre rocas de amatista, unidas al observatorio por puentes en Y 62.</li>
+<li><b>Cristal celestial</b> con dos anillos arcanos sobre la aguja, un tercer anillo en Y 93 y fragmentos flotando.</li>
+<li><b>Círculo rúnico</b> de rana-luz en la plataforma y faroles colgando de cadenas.</li>
+</ul>
+<p style="color:var(--mut)">Las piezas flotantes se construyen con un andamio o pilar temporal que luego retiras.</p>
+</section>
+
+<section>
 <style>.views{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-end}.views figure{margin:0;text-align:center}</style>
-<h2>Vistas</h2>
+<h2>Fachada y corte</h2>
 <div class="views">
-<figure><canvas id="iso" width="620" height="780" style="width:400px"></canvas><figcaption>Isométrica</figcaption></figure>
-<figure><canvas id="front" width="408" height="760" style="width:255px"></canvas><figcaption>Fachada sur</figcaption></figure>
-<figure><canvas id="cut" width="408" height="760" style="width:255px"></canvas><figcaption>Corte por el centro</figcaption></figure>
+<figure><canvas id="front" width="408" height="896" style="width:255px"></canvas><figcaption>Fachada sur</figcaption></figure>
+<figure><canvas id="cut" width="408" height="896" style="width:255px"></canvas><figcaption>Corte por el centro</figcaption></figure>
 </div>
 </section>
 
@@ -39,7 +57,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;border-bottom:1p
 <style>.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cols{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}#plan{width:100%;max-width:640px;cursor:crosshair}.side{flex:1;min-width:250px}#y{width:100%;margin:10px 0}</style>
 <h2>Plano capa por capa</h2>
 <div class="row" id="jumps"></div>
-<input id="y" type="range" min="0" max="94" value="0" aria-label="Capa">
+<input id="y" type="range" min="0" max="111" value="0" aria-label="Capa">
 <div class="row">
 <button id="prev">◀ Capa anterior</button><b id="lbl"></b><button id="next">Capa siguiente ▶</button>
 <label><input type="checkbox" id="done"> Capa terminada</label><span id="prog"></span>
@@ -74,15 +92,16 @@ table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;border-bottom:1p
 </ol>
 </section>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const M=[null,
 ['Pizarra profunda pulida','#45454f'],['Ladrillos de pizarra profunda','#2c2b36'],['Ladrillos de piedra','#85858c'],
 ['Bloque de púrpur','#b06ab8'],['Pilar de púrpur','#d9a0e0'],['Losa de púrpur','#e6b9ea'],['Escalera de púrpur','#f27fd0'],
-['Bloque de amatista','#7b3fd6'],['Obsidiana llorosa','#3d0a6e'],['Vidrio morado','#b23cff'],['Farol','#ffb02e'],['Vara del End','#fff4ff'],['Tejas de pizarra profunda','#37353f'],['Vidrio amarillo','#ffd45a'],['Racimo de amatista','#d99bff'],['Escalera de pizarra profunda','#6a6878']];
-const R=25,N=51,H=95;
+['Bloque de amatista','#7b3fd6'],['Obsidiana llorosa','#3d0a6e'],['Vidrio morado','#b23cff'],['Farol','#ffb02e'],['Vara del End','#fff4ff'],['Tejas de pizarra profunda','#37353f'],['Vidrio amarillo','#ffd45a'],['Racimo de amatista','#d99bff'],['Escalera de pizarra profunda','#6a6878'],['Rana-luz perlada','#ffd6fb'],['Concreto negro','#15121c'],['Concreto magenta','#c13fb4'],['Cadena','#8b90a8']];
+const R=25,N=51,H=112;
 const T=[ // nombre, y0, altura, radio muro, radio alero
 ['Base / Fundación',0,12,21,23],['Tier 1 · Salón principal',12,18,18,20],['Tier 2 · Balcón',30,16,15,17],
-['Tier 3 · Biblioteca arcana',46,14,12,14],['Tier 4 · Observatorio',60,12,9,11],['Cúpula y aguja',72,23,9,9]];
+['Tier 3 · Biblioteca arcana',46,14,12,14],['Tier 4 · Observatorio',60,12,9,11],['Cúpula y aguja',72,23,9,9],['Cristal celestial',95,17,4,4]];
 const G=new Uint8Array(N*N*H);
 const at=(x,y,z)=>(x<-R||x>R||z<-R||z>R||y<0||y>=H)?0:G[(x+R)+(z+R)*N+y*N*N];
 const set=(x,y,z,b)=>{if(Math.abs(x)<=R&&Math.abs(z)<=R&&y>=0&&y<H)G[(x+R)+(z+R)*N+y*N*N]=b};
@@ -104,7 +123,7 @@ const column=(x,z,y0,y1,b)=>{for(let y=y0;y<=y1;y++)set(x,y,z,b)};
 each((x,z,d)=>{if(d<=R+.5)set(x,0,z,d>R-1.5?4:d>R-2.5?9:inO(x,z,21)?2:(noise(x,0,z)<5?1:13))});
 
 T.forEach(([name,y0,h,r,e],i)=>{
- if(i==5)return;
+ if(i>=5)return;
  const top=y0+h-1, open=i==4;
  each((x,z,d)=>{
   if(i>0&&inO(x,z,r)&&d>4.5) set(x,y0,z,ring(x,z,7,1)?8:2);
@@ -186,6 +205,64 @@ P.forEach((r,j)=>{const y=72+j;each((x,z,d)=>{
 for(const [x,z] of DIRS){set(x,90,z,6);for(const [a,c] of [[x*9,z*9]]){set(a,74,c,8);set(a,75,c,15)}}
 set(0,93,0,12);set(0,94,0,12);
 
+
+// ===== FANTASÍA =====
+const soft=(x,y,z,b)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(Math.hypot(x,z)<=R+.5&&y>=0&&y<H&&!at(x,y,z))set(x,y,z,b)};
+const line=(p,q,b)=>{const n=Math.ceil(Math.max(...p.map((v,i)=>Math.abs(q[i]-v)))*2)||1;for(let i=0;i<=n;i++)soft(...p.map((v,j)=>v+(q[j]-v)*i/n),b)};
+// círculo rúnico en la plataforma
+each((x,z,d)=>{if(d>R-1.5&&d<=R+.5&&Math.abs((ang(x,z)%22.5)-11)<2.5)set(x,0,z,17)});
+
+// cadenas con faroles bajo los aleros
+T.slice(0,5).forEach(([n,y0,h,r,e])=>{for(const [x,z] of corners(e)){const y=y0+h-3;soft(x,y,z,20);soft(x,y-1,z,20);soft(x,y-2,z,11)}});
+
+// 4 torretas flotantes unidas por puentes
+for(const sx of[-1,1])for(const sz of[-1,1]){
+ const cx=sx*15,cz=sz*15,y0=62;
+ const disc=(y,r,f)=>{for(let a=-4;a<=4;a++)for(let c=-4;c<=4;c++)if(a*a+c*c<=(r+.3)*(r+.3))f(cx+a,y,cz+c,Math.hypot(a,c))};
+ [0,0,1,1,2,2,3,3].forEach((r,j)=>disc(y0-8+j,r,(x,y,z)=>soft(x,y,z,noise(x,y,z)<2?8:13)));
+ soft(cx,y0-9,cz,8);soft(cx,y0-10,cz,15);
+ disc(y0,3,(x,y,z,d)=>soft(x,y,z,d>2?4:2));
+ for(let y=y0+1;y<=y0+7;y++)disc(y,3,(x,yy,z,d)=>{if(d>2){const win=(x==cx||z==cz)&&y>y0+2&&y<y0+6;soft(x,yy,z,win?17:(x!=cx&&z!=cz&&Math.abs(x-cx)==Math.abs(z-cz)?5:wallB(x,yy,z)))}});
+ disc(y0+8,4,(x,y,z)=>soft(x,y,z,4));
+ [3,3,2,2,2,1,1,0,0].forEach((r,j)=>disc(y0+9+j,r,(x,y,z)=>soft(x,y,z,j%3==2?5:8)));
+ soft(cx,y0+18,cz,12);soft(cx,y0+19,cz,12);
+ for(let d=6;d<=13;d++)for(const o of[-1,0,1]){const x=sx*d+(o==1?-sx:0),z=sz*d+(o==-1?-sz:0);
+  set(x,y0,z,o?4:2);soft(x,y0+1,z,o?(d%3?6:5):0);if(o&&d%3==0)soft(x,y0+2,z,11)}
+}
+
+// dragón enroscado
+const K=[[14,23],[30,19.5],[46,16.5],[60,14],[72,13],[84,12.5]];
+const radAt=y=>{for(let i=1;i<K.length;i++)if(y<=K[i][0]){const [a,ra]=K[i-1],[b,rb]=K[i];return ra+(rb-ra)*(y-a)/(b-a)}return 12.5};
+const P3=t=>{const y=14+t*68,a=-2.2+t*4.6*Math.PI,r=radAt(y)+Math.sin(t*30)*.5;return [Math.sin(a)*r,y,Math.cos(a)*r,a]};
+const ball=(px,py,pz,r)=>{const m=Math.ceil(r);for(let a=-m;a<=m;a++)for(let b=-m;b<=m;b++)for(let c=-m;c<=m;c++)if(a*a+b*b+c*c<=r*r+.3)soft(px+a,py+b,pz+c,b<0?19:18)};
+for(let i=0;i<=900;i++){const t=i/900,[x,y,z]=P3(t),r=.6+1.7*Math.min(1,t*2.2);ball(x,y,z,r);
+ if(i%22==0&&t>.06){soft(x,y+r+.8,z,8);soft(x,y+r+1.8,z,15)}}
+// alas
+for(const t of[.6,.68]){const [x,y,z,a]=P3(t),r0=Math.hypot(x,z),pt=(d,h)=>[Math.sin(a)*d,y+h,Math.cos(a)*d];
+ for(let d=r0;d<=24.6;d+=.4){const k=(d-r0)/(24.6-r0),top=2+10*Math.sin(k*2.2),low=1+6*k-Math.abs(Math.sin(k*9))*2.5;
+  for(let h=low;h<top-1;h+=.6)soft(...pt(d,h),10);soft(...pt(d,top),9);soft(...pt(d,top-1),9)}
+ for(const k of[.45,.75]){const d=r0+(24.6-r0)*k;line(pt(r0,2),pt(d,1+6*k),9)}}
+// cabeza de perfil: cráneo, fauces abiertas, colmillos, ojos y cuernos
+{const [x,y,z,a]=P3(1),f=[Math.cos(a),-Math.sin(a)],o=[Math.sin(a),Math.cos(a)];
+ const q=(F,U,S)=>[x+f[0]*F+o[0]*S,y+1+U,z+f[1]*F+o[1]*S];
+ const box=(F0,F1,U0,U1,w,b)=>{for(let F=F0;F<=F1;F+=.5)for(let U=U0;U<=U1;U+=.5)for(let S=-w;S<=w;S+=.5)soft(...q(F,U,S),b)};
+ box(-1,4,-1,3,2.2,18); box(4,10,0,2,1.3,18); box(10,10.5,.5,2.5,1,18);   // cráneo y hocico
+ box(3,9,-4,-3,1.3,19); box(1,3,-3,-1,1.8,19);                              // mandíbula abierta
+ for(const F of[5,7,9])for(const S of[-1,1]){set(...q(F,-1,S).map(Math.round),12);set(...q(F,-2,S).map(Math.round),12)}
+ for(const S of[-2.4,2.4]){for(const [F,U] of[[2,1],[3,1],[2,2],[3,2]])set(...q(F,U,S).map(Math.round),17);
+  line(q(1,4,S*.7),q(-2,6,S),9);line(q(-2,6,S),q(-6,8,S*1.2),9);soft(...q(-7,9,S*1.2),15)}
+ for(const [F,U] of[[11,-2],[13,-2],[14,-1],[13,-3]])ball(...q(F,0,0).map((v,i)=>i==1?v+U:v),.8)}
+
+// cristal celestial, anillos arcanos y fragmentos flotantes
+const gem=(cx,cy,cz,r,h,core)=>{for(let y=-h;y<=h;y++){const w=r*(1-Math.abs(y)/(h+.5));for(let a=-r;a<=r;a++)for(let c=-r;c<=r;c++){const d=Math.abs(a)+Math.abs(c);
+ if(d<=w+.3)soft(cx+a,cy+y,cz+c,core&&d<=1&&Math.abs(y)<h-3?17:(a==0||c==0)?8:(y>0?10:8))}}};
+gem(0,104,0,5,7,true);
+for(const [rad,cy,tx,tz] of [[11,104,.35,0],[9,103,-.2,.45],[16,93,0,0]])
+ for(let a=0;a<360;a+=1.5){const c=Math.cos(a*Math.PI/180)*rad,q=Math.sin(a*Math.PI/180)*rad;
+  if(rad==16&&a%45>30)continue;soft(c,cy+c*tx+q*tz,q,a%45<4?17:(rad==16?10:8))}
+[[20,84,8],[-19,90,-9],[8,93,19],[-10,82,-20],[22,44,-6],[-22,52,7],[5,70,-23],[-6,38,23],[15,100,-10],[-16,103,10]]
+ .forEach(([x,y,z],i)=>gem(x,y,z,i%3?1:2,i%3?3:4,false));
+
 // escalera de caracol: un escalón por altura, 16 alturas por vuelta
 set(0,0,0,1);
 for(let y=1;y<=72;y++){
@@ -202,6 +279,7 @@ const all=count(0,H);
 $('tm').innerHTML=mats(all)+`<tr><th>Total</th><th>${Object.values(all).reduce((a,b)=>a+b,0).toLocaleString('es-PE')}</th><th></th></tr>`;
 $('tiers').innerHTML+=T.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}–${t[1]+t[2]-1}</td><td>${t[2]}</td><td>${t[3]*2+1}</td><td>${t[4]*2+1}</td></tr>`).join('');
 
+let refresh3d=()=>{};
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('torre25')||'[]'))}catch(e){}
 let y=0;try{y=+localStorage.getItem('torre25y')||0}catch(e){}
 const pc=$('plan').getContext('2d'),S=16;
@@ -221,6 +299,7 @@ function draw(){
  let h='';for(let z=-R;z<=R;z++){const runs=[];let x=-R;while(x<=R){const b=at(x,y,z);let e=x;while(e<R&&at(e+1,y,z)==b)e++;if(b)runs.push(`X ${x}${e>x?' a '+e:''}: ${M[b][0]} (${e-x+1})`);x=e+1}if(runs.length)h+=`<p><b>Fila Z = ${z}</b> · ${runs.join(' | ')}</p>`}
  $('rows').innerHTML=h;
  try{localStorage.setItem('torre25y',y)}catch(e){}
+ refresh3d();
 }
 const go=v=>{y=Math.max(0,Math.min(H-1,v));draw()};
 $('y').oninput=e=>go(+e.target.value);$('prev').onclick=()=>go(y-1);$('next').onclick=()=>go(y+1);
@@ -233,15 +312,64 @@ const shade=(hex,f)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(hex.substr(i,2),1
 function elev(id,cut){const c=$(id).getContext('2d');for(let yy=0;yy<H;yy++)for(let x=-R;x<=R;x++){
  for(let z=cut?0:R;z>=-R;z--){const b=at(x,yy,z);if(b){c.fillStyle=shade(M[b][1],cut?(z==0?1:.45):.6+.4*(z+R)/N);c.fillRect((x+R)*8,(H-1-yy)*8,8,8);break}}}}
 elev('front',false);elev('cut',true);
-(function(){const c=$('iso').getContext('2d'),u=6,ox=310,oy=615;
+function isoFallback(){const cv=document.createElement('canvas');cv.id='iso';cv.width=620;cv.height=880;$('v3').append(cv);$('v3').style.height='auto';const c=cv.getContext('2d'),u=6,ox=310,oy=715;
  const face=(pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.fill()};
  for(let yy=0;yy<H;yy++)for(let s=-2*R;s<=2*R;s++)for(let x=-R;x<=R;x++){const z=s-x,b=at(x,yy,z);if(!b)continue;
   const top=!at(x,yy+1,z),l=!at(x,yy,z+1),r=!at(x+1,yy,z);if(!(top||l||r))continue;
-  const X=ox+(x-z)*u,Y=oy+(x+z)*u/2-yy*u,col=M[b][1],glow=[8,10,11,14,15].includes(b);
+  const X=ox+(x-z)*u,Y=oy+(x+z)*u/2-yy*u,col=M[b][1],glow=[8,10,11,14,15,17].includes(b);
   if(top)face([[X,Y-u],[X+u,Y-u/2],[X,Y],[X-u,Y-u/2]],shade(col,1));
   if(l)face([[X-u,Y-u/2],[X,Y],[X,Y+u],[X-u,Y+u/2]],shade(col,glow?1:.75));
   if(r)face([[X,Y],[X+u,Y-u/2],[X+u,Y+u/2],[X,Y+u]],shade(col,glow?.9:.55));
- }})();
+ }}
+function view3d(){
+ const box=$('v3'),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,1,3000);
+ const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));box.append(ren.domElement);
+ scene.add(new THREE.HemisphereLight(0xd8ccff,0x241438,.95));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(60,120,90);scene.add(sun);
+ const tex=(draw,n=16)=>{const c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);return new THREE.CanvasTexture(c)};
+ const block=tex((g,n)=>{g.fillStyle='#fff';g.fillRect(0,0,n,n);for(let i=0;i<40;i++){g.fillStyle=`rgba(0,0,0,${(i*7%5)/30})`;g.fillRect(Math.floor(Math.abs(Math.sin(i*12.9))*997)%n,Math.floor(Math.abs(Math.sin(i*78.2))*991)%n,2,2)}g.strokeStyle='rgba(0,0,0,.38)';g.lineWidth=1.5;g.strokeRect(0,0,n,n)});
+ block.magFilter=THREE.NearestFilter;
+ const halo=tex((g,n)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,n,n)},64);
+ const cloud=(pos,color,size,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color,size,map:halo,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(p);return p};
+ const rnd=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
+ const stars=[],motes=[];for(let i=0;i<500;i++){const a=rnd(i)*6.283,h=rnd(i+900)*500-100;stars.push(Math.sin(a)*700,h,Math.cos(a)*700)}
+ for(let i=0;i<260;i++){const a=rnd(i+2000)*6.283,d=14+rnd(i+3000)*20;motes.push(Math.sin(a)*d,rnd(i+4000)*120,Math.cos(a)*d)}
+ cloud(stars,0xffffff,7,.8);const dust=cloud(motes,0xd59bff,2,.9);
+ const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,color:0xf3e9ff}));moon.position.set(-260,190,-420);moon.scale.set(110,110,1);scene.add(moon);
+ // isla flotante bajo la plataforma
+ const isle=new THREE.Mesh(new THREE.ConeGeometry(27,30,12,3),new THREE.MeshLambertMaterial({color:0x2b1f45,flatShading:true}));isle.rotation.x=Math.PI;isle.position.y=-15.6;scene.add(isle);
+ const geo=new THREE.BoxGeometry(1,1,1),group=new THREE.Group();scene.add(group);let glows=[];
+ const GLOW=[11,14,15,17],LIT=[8,10];
+ function build(max){
+  group.children.slice().forEach(m=>{group.remove(m);m.material.dispose();m.dispose&&m.dispose()});glows.forEach(p=>{scene.remove(p);p.geometry.dispose();p.material.dispose()});glows=[];
+  const vis=(x,y,z)=>y>max?0:at(x,y,z),by={};
+  for(let y=0;y<=max;y++)each((x,z)=>{const b=at(x,y,z);if(!b)return;if(vis(x+1,y,z)&&vis(x-1,y,z)&&vis(x,y+1,z)&&(y==0||vis(x,y-1,z))&&vis(x,y,z+1)&&vis(x,y,z-1))return;(by[b]=by[b]||[]).push([x,y,z])});
+  const m4=new THREE.Matrix4();
+  for(const b in by){const id=+b,glass=id==10||id==14,col=new THREE.Color(M[id][1]);
+   const o={map:block,color:col,transparent:glass,opacity:glass?.85:1};
+   const mat=GLOW.includes(id)?new THREE.MeshBasicMaterial(o):new THREE.MeshLambertMaterial(o);
+   if(LIT.includes(id)){mat.emissive=col.clone().multiplyScalar(.45)}
+   const mesh=new THREE.InstancedMesh(geo,mat,by[b].length);
+   by[b].forEach((p,i)=>{m4.makeTranslation(p[0],p[1]+.5,p[2]);mesh.setMatrixAt(i,m4)});group.add(mesh);
+   if(id==11||id==17){const pos=[];by[b].forEach(p=>pos.push(p[0],p[1]+.5,p[2]));glows.push(cloud(pos,col,id==11?5:3,.55))}
+  }
+ }
+ let az=.62,el=.22,dist=230,spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,ty=54,drag=null;
+ const spinB=v=>{spin=v;$('spin').setAttribute('aria-pressed',v)};spinB(spin);
+ $('spin').onclick=()=>spinB(!spin);$('zin').onclick=()=>dist=Math.max(60,dist*.82);$('zout').onclick=()=>dist=Math.min(420,dist*1.2);
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{az=+b.dataset.view;el=.2;dist=230;ty=54;spinB(false)});
+ $('dragon').onclick=()=>{const p=P3(1);az=p[3]+1.05;el=.12;dist=88;ty=83;spinB(false)};
+ box.onpointerdown=e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId);spinB(false)};
+ box.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;el=Math.max(-.3,Math.min(1.45,el+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};
+ box.onpointerup=box.onpointercancel=()=>drag=null;
+ box.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(60,Math.min(420,dist*(e.deltaY>0?1.08:.92)))},{passive:false});
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+ const refresh=()=>build($('upto').checked?y:H-1);$('upto').onchange=refresh;refresh();
+ let timer;refresh3d=()=>{if($('upto').checked){clearTimeout(timer);timer=setTimeout(refresh,80)}};
+ (function loop(t){if(spin)az+=.0025;const d=dist*Math.max(1,.75/cam.aspect);
+  cam.position.set(Math.sin(az)*Math.cos(el)*d,ty+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(0,ty,0);
+  if(spin)dust.rotation.y=(t||0)*.00006;ren.render(scene,cam);requestAnimationFrame(loop)})(0);
+}
+try{if(!window.THREE)throw 0;view3d()}catch(e){$('v3').textContent='';isoFallback()}
 </script>
 </body>
 </html>
